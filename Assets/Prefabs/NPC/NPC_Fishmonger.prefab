@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2532730719198398094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2388846085481489797}
+  - component: {fileID: 4577933628715665704}
+  - component: {fileID: 8525190764582159445}
+  m_Layer: 0
+  m_Name: NPC_Fishmonger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2388846085481489797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2532730719198398094}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1320695386696973976}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &4577933628715665704
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2532730719198398094}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 1.9239999
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9568, z: 0}
+--- !u!114 &8525190764582159445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2532730719198398094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512b4b0b46b806f428f7082b1084977f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VendorNPC
+  prompt: "\u0E42\u0E15\u0E49\u0E15\u0E2D\u0E1A"
+  range: 2.5
+  npcName: "\u0E1E\u0E48\u0E2D\u0E04\u0E49\u0E32"
+  shop: 0
+  shopChoice: 
+  greetings:
+  - "\u0E2A\u0E27\u0E31\u0E2A\u0E14\u0E35\u0E08\u0E49\u0E32 \u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E23\u0E31\u0E1A\u0E2D\u0E30\u0E44\u0E23\u0E14\u0E35?"
+  chatter:
+  - "\u0E1B\u0E25\u0E32\u0E40\u0E25\u0E47\u0E01\u0E1B\u0E25\u0E32\u0E43\u0E2B\u0E0D\u0E48\u0E25\u0E38\u0E07\u0E23\u0E31\u0E1A\u0E2B\u0E21\u0E14 \u0E41\u0E15\u0E48\u0E1B\u0E25\u0E32\u0E2B\u0E32\u0E22\u0E32\u0E01\u0E25\u0E38\u0E07\u0E43\u0E2B\u0E49\u0E23\u0E32\u0E04\u0E32\u0E1E\u0E34\u0E40\u0E28\u0E29\u0E19\u0E30"
+  - "\u0E23\u0E32\u0E04\u0E32\u0E1B\u0E25\u0E32\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E17\u0E38\u0E01\u0E27\u0E31\u0E19 \u0E14\u0E39\u0E1B\u0E49\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E01\u0E32\u0E28\u0E01\u0E48\u0E2D\u0E19\u0E02\u0E32\u0E22 \u0E08\u0E30\u0E44\u0E14\u0E49\u0E44\u0E21\u0E48\u0E02\u0E32\u0E14\u0E17\u0E38\u0E19"
+  - "\u0E2A\u0E21\u0E31\u0E22\u0E25\u0E38\u0E07\u0E22\u0E31\u0E07\u0E2B\u0E19\u0E38\u0E48\u0E21 \u0E40\u0E04\u0E22\u0E40\u0E2B\u0E47\u0E19\u0E40\u0E08\u0E49\u0E32\u0E41\u0E2B\u0E48\u0E07\u0E17\u0E30\u0E40\u0E25\u0E2A\u0E32\u0E1A\u0E15\u0E31\u0E27\u0E43\u0E2B\u0E0D\u0E48\u0E40\u0E17\u0E48\u0E32\u0E40\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E22\u0E19\u0E30!"
+  - "\u0E15\u0E01\u0E1B\u0E25\u0E32\u0E15\u0E2D\u0E19\u0E01\u0E25\u0E32\u0E07\u0E04\u0E37\u0E19\u0E01\u0E47\u0E2A\u0E19\u0E38\u0E01\u0E14\u0E35\u0E19\u0E30 \u0E44\u0E1F\u0E23\u0E34\u0E21\u0E17\u0E30\u0E40\u0E25\u0E2A\u0E32\u0E1A\u0E2A\u0E27\u0E22\u0E21\u0E32\u0E01"
+  - "\u0E25\u0E2D\u0E07\u0E1E\u0E32\u0E22\u0E40\u0E23\u0E37\u0E2D\u0E2D\u0E2D\u0E01\u0E44\u0E1B\u0E01\u0E25\u0E32\u0E07\u0E17\u0E30\u0E40\u0E25\u0E2A\u0E32\u0E1A\u0E2A\u0E34 \u0E19\u0E49\u0E33\u0E25\u0E36\u0E01\u0E21\u0E35\u0E1B\u0E25\u0E32\u0E15\u0E31\u0E27\u0E42\u0E15\u0E01\u0E27\u0E48\u0E32"
+  farewells:
+  - "\u0E44\u0E14\u0E49\u0E1B\u0E25\u0E32\u0E15\u0E31\u0E27\u0E42\u0E15\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E44\u0E2B\u0E23\u0E48 \u0E40\u0E2D\u0E32\u0E21\u0E32\u0E43\u0E2B\u0E49\u0E25\u0E38\u0E07\u0E14\u0E39\u0E19\u0E30!"
+  - "\u0E42\u0E0A\u0E04\u0E14\u0E35\u0E08\u0E49\u0E32 \u0E23\u0E30\u0E27\u0E31\u0E07\u0E40\u0E23\u0E37\u0E2D\u0E25\u0E48\u0E21\u0E25\u0E48\u0E30 \u0E2E\u0E48\u0E32\u0E46"
+  callouts:
+  - "\u0E41\u0E27\u0E30\u0E01\u0E48\u0E2D\u0E19\u0E08\u0E49\u0E32!"
+  animator: {fileID: 4950618863376803042}
+  head: {fileID: 5743300571453392893}
+  faceHeight: 1.66
+  noticeRange: 7
+  turnSpeed: 140
+  maxTurnFromHome: 70
+  maxHeadTurn: 50
+  calloutCooldown: 25
+  bubbleHeight: 2.55
+--- !u!1001 &1575894872692136307
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2388846085481489797}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: d2b955b5ccbe4d14188281c40275f52d, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+--- !u!4 &1320695386696973976 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+  m_PrefabInstance: {fileID: 1575894872692136307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4950618863376803042 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+  m_PrefabInstance: {fileID: 1575894872692136307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5743300571453392893 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2708077926918938994, guid: df77cb8cf57304849a64fc0757ffeed1, type: 3}
+  m_PrefabInstance: {fileID: 1575894872692136307}
+  m_PrefabAsset: {fileID: 0}
