@@ -106,7 +106,7 @@ public class RodShopUI : GameWindow
         Refresh();
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     protected override void BuildUI()
     {

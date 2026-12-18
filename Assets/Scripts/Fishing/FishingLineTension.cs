@@ -149,7 +149,6 @@ public class FishingLineTension : MonoBehaviour
 
         if (bobber == null)
         {
-            // ทุ่นหายไป (เช่นเก็บคันเบ็ด) ระหว่างสู้
             EndFight();
             return;
         }
@@ -158,7 +157,7 @@ public class FishingLineTension : MonoBehaviour
         IsReeling = (mouse != null && mouse.leftButton.isPressed && !PlayerInputGate.IsBlocked) || ReelButtonHeld;
         UpdateThrashPhase();
         bool thrashing = phase == ThrashPhase.Thrash;
-        Rod rod = Rod.Current;   // คันเบ็ด: ความทนสาย + ความเร็วกรอ
+        Rod rod = Rod.Current;
         float durability = rod != null ? rod.Durability : 1f;
         float reel = rod != null ? rod.Reel : 1f;
 
@@ -166,7 +165,6 @@ public class FishingLineTension : MonoBehaviour
         {
             float gain = tensionGain * Mathf.Lerp(0.85f, 1.3f, difficulty) + (thrashing ? thrashGain * fishStrength : 0f);
             Tension01 += gain / 100f / durability * Time.deltaTime;
-            // ปลายิ่งหายากยิ่งดึงขึ้นช้า ตอนปลาดิ้นแทบดึงไม่ขึ้น
             Progress01 += progressGain / 100f * reel / Mathf.Lerp(1f, 1.3f, difficulty) * (thrashing ? 0.1f : 1f) * Time.deltaTime;
             if (thrashing) holdDuringThrash += Time.deltaTime;
         }
@@ -178,7 +176,6 @@ public class FishingLineTension : MonoBehaviour
         }
         Progress01 = Mathf.Clamp01(Progress01);
 
-        // ความตึงถึงขีด: ปลาดิ้นทันที (ไม่มีเตือน เพราะขีดคือคำเตือนอยู่แล้ว)
         if (!thrashing && Tension01 >= ThrashThreshold01) { BeginThrash(); thrashing = true; }
 
         float holdLimit = Mathf.Lerp(thrashHoldLimit.x, thrashHoldLimit.y, difficulty) * durability;

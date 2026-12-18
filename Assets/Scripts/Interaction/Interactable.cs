@@ -14,7 +14,7 @@ public abstract class Interactable : MonoBehaviour
 
     public static IReadOnlyList<Interactable> All => all;
     public virtual string Prompt => prompt;
-    public float Range => range;
+    public virtual float Range => range;
 
     protected virtual void OnEnable() => all.Add(this);
     protected virtual void OnDisable() => all.Remove(this);

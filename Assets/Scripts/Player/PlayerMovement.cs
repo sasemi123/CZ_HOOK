@@ -21,7 +21,6 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private float verticalVelocity;
 
-    /// ความเร็ว
     public float HorizontalSpeed { get; private set; }
     public float RunSpeed => runSpeed;
 

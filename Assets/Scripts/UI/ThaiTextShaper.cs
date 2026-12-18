@@ -11,8 +11,8 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class ThaiTextShaper : BaseMeshEffect
 {
-    private const float TallShift = 0.24f;      // เลื่อนซ้ายเป็นสัดส่วนความกว้างพยัญชนะ
-    private const float StackGap = 0.12f;       // ช่องว่างระหว่างสระบนกับวรรณยุกต์ (สัดส่วนความสูงวรรณยุกต์)
+    private const float TallShift = 0.24f;
+    private const float StackGap = 0.12f;
 
     private static readonly List<UIVertex> stream = new List<UIVertex>();
     private static readonly List<char> visible = new List<char>();
@@ -33,7 +33,7 @@ public class ThaiTextShaper : BaseMeshEffect
         // Text สร้าง 1 quad (6 จุดใน stream) ต่อตัวอักษรที่มองเห็น ถ้าไม่ตรงกัน (เช่นถูกตัดล้นกรอบ) ไม่แตะเลย
         if (stream.Count == 0 || stream.Count % (6 * n) != 0) return;
 
-        int copies = stream.Count / (6 * n);   // Shadow/Outline ทำสำเนาเป็นก้อนต่อกัน
+        int copies = stream.Count / (6 * n);
         for (int c = 0; c < copies; c++) Shape(c * 6 * n, n);
 
         vh.Clear();
@@ -83,7 +83,7 @@ public class ThaiTextShaper : BaseMeshEffect
             }
             else if (ch != 'ำ')
             {
-                baseIndex = -1;   // สระหน้า/หลังอื่นๆ ตัดความสัมพันธ์กับพยัญชนะ
+                baseIndex = -1;
             }
         }
     }

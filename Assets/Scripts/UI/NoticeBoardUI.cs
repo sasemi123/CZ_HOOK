@@ -56,7 +56,7 @@ public class NoticeBoardUI : GameWindow
         bool rendered = false;
         foreach (FishData f in db.Fish) rendered |= FishPreviewRenderer.Instance.EnsureIcon(f);
         if (rendered) RefreshNextFrame();
-        scroll.verticalNormalizedPosition = 1f;   // เปิดใหม่ให้เริ่มที่ปลาตัวแรก
+        scroll.verticalNormalizedPosition = 1f;
     }
 
     protected override void Refresh()

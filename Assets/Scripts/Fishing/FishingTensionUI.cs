@@ -33,7 +33,7 @@ public class FishingTensionUI : MonoBehaviour
     private void Awake()
     {
         if (tension == null) tension = FindAnyObjectByType<FishingLineTension>();
-        tensionColors = DefaultGradient(); // ใช้โทนสีให้เข้ากับธีมไม้ (ค่าที่บันทึกในฉากเป็นของเก่า)
+        tensionColors = DefaultGradient();
         BuildUI();
     }
 
@@ -77,13 +77,11 @@ public class FishingTensionUI : MonoBehaviour
             else if (tension.IsReeling) hintText.text = "กำลังดึงปลาขึ้นมา...";
             else hintText.text = "กดคลิกซ้ายค้างเพื่อดึง  •  ปล่อยเพื่อลดความตึง";
 
-            // ป้ายเตือนเหนือแผง: กะพริบตอนเตือน แดงสั่นตอนปลาดิ้น
             float blink = 0.55f + 0.45f * Mathf.Sin(Time.time * 18f);
             alertText.text = thrash ? (tension.IsReeling ? "ปล่อย!" : "ปลาดิ้น!") : warn ? "!" : "";
             alertText.color = thrash ? new Color(1f, 0.35f, 0.25f, 1f) : new Color(1f, 0.82f, 0.3f, blink);
             alertText.rectTransform.localScale = Vector3.one * (thrash ? 1f + 0.08f * Mathf.Sin(Time.time * 30f) : 1f);
 
-            // แถบอันตรายตอนกดค้างระหว่างปลาดิ้น (เต็ม = สายขาด)
             thrashFill.fillAmount = tension.ThrashDanger01;
             thrashFill.transform.parent.gameObject.SetActive(thrash || tension.ThrashDanger01 > 0.01f);
 
@@ -127,7 +125,7 @@ public class FishingTensionUI : MonoBehaviour
         messageTimer = messageDuration;
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void BuildUI()
     {
@@ -136,7 +134,6 @@ public class FishingTensionUI : MonoBehaviour
         canvas.GetComponent<GraphicRaycaster>().enabled = false;
         Transform root = canvas.transform;
 
-        // แผงไม้ + กระดาษ (ล่างกลางจอ)
         Vector2 size = new Vector2(900f, 300f);
         Image wood = UISkin.Sliced("Tension Panel", root, UISkin.Wood(20), size, Vector2.zero, Color.white);
         panel = wood.rectTransform;
@@ -148,7 +145,6 @@ public class FishingTensionUI : MonoBehaviour
         panelGroup.blocksRaycasts = false;
         Transform paper = UISkin.Sliced("Paper", panel, UISkin.ParchmentSheet(12), size - new Vector2(40f, 40f), Vector2.zero, Color.white).transform;
 
-        // หมุดไม้สี่มุม
         foreach (float sx in new[] { -1f, 1f })
         foreach (float sy in new[] { -1f, 1f })
         {
@@ -162,7 +158,6 @@ public class FishingTensionUI : MonoBehaviour
         percentText.color = UISkin.Ink;
         foreach (Text t in paper.GetComponentsInChildren<Text>()) t.fontStyle = FontStyle.Bold;
 
-        // แถบความตึง: ราวไม้ ข้างในเป็นร่องสีเข้ม เติมสีตามความตึง
         Image barWood = UISkin.Sliced("Bar", paper, UISkin.Wood(14), new Vector2(w - 50f, 54f), new Vector2(0f, 42f), Color.white);
         Image track = UISkin.Sliced("Track", barWood.transform, UISkin.Rounded(10), new Vector2(w - 80f, 34f), Vector2.zero, new Color(0.12f, 0.07f, 0.04f));
         fill = UIFactory.Rect("Fill", track.transform, Vector2.zero, Vector2.zero);
@@ -174,9 +169,8 @@ public class FishingTensionUI : MonoBehaviour
         fillImage.sprite = UISkin.Rounded(8);
         fillImage.type = Image.Type.Sliced;
 
-        // เส้นโซนอันตราย (ไม้)
         RectTransform marker = UIFactory.Rect("Danger Marker", track.transform, Vector2.zero, Vector2.zero);
-        float threshold = tension != null ? tension.ThrashThreshold01 : 0.8f;   // ขีดที่ปลาจะดิ้นแน่นอน
+        float threshold = tension != null ? tension.ThrashThreshold01 : 0.8f;
         marker.anchorMin = new Vector2(threshold, 0f);
         marker.anchorMax = new Vector2(threshold, 1f);
         marker.offsetMin = new Vector2(-4f, -8f);
@@ -189,7 +183,6 @@ public class FishingTensionUI : MonoBehaviour
         starsText.color = UISkin.Ink;
         starsText.fontStyle = FontStyle.Bold;
 
-        // แถบเวลาที่เหลือก่อนสายขาดตอนกดค้างระหว่างปลาดิ้น (ใต้แถบความตึง)
         Image dangerTrack = UISkin.Sliced("Thrash Danger", paper, UISkin.Rounded(6), new Vector2(w - 80f, 12f), new Vector2(0f, 5f), new Color(0.12f, 0.07f, 0.04f, 0.6f));
         thrashFill = UISkin.Sliced("Fill", dangerTrack.transform, UISkin.Rounded(6), new Vector2(w - 84f, 8f), Vector2.zero, new Color(0.85f, 0.2f, 0.15f));
         thrashFill.type = Image.Type.Filled;

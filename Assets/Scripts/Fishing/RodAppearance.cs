@@ -44,7 +44,6 @@ public class RodAppearance : MonoBehaviour
 
     private Transform FindRodRoot()
     {
-        // สคริปต์เหวี่ยงเบ็ดอยู่บนวัตถุ FishingRod หรือลูกของมัน
         Transform t = transform;
         while (t != null && t.name != "FishingRod") t = t.parent;
         return t != null ? t : transform;
@@ -80,7 +79,6 @@ public class RodAppearance : MonoBehaviour
         go.name = "RodModel_" + rodId;
         if (baseModel != null)
         {
-            // วางให้ตรงกับโมเดลเดิม (ด้ามอยู่ที่มือ)
             go.transform.localPosition = baseModel.localPosition;
             go.transform.localRotation = baseModel.localRotation;
         }

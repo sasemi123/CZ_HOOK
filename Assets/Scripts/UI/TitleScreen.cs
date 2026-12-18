@@ -24,14 +24,14 @@ public class TitleScreen : MonoBehaviour
 
     private enum Mode { Menu, Settings, Confirm, Leaving }
 
-    // ---- scene state ที่ปิดไว้ระหว่างแสดง Title
+    // scene state ที่ปิดไว้ระหว่างแสดง Title
     private readonly List<Behaviour> pausedBehaviours = new List<Behaviour>();
     private readonly List<Canvas> hiddenCanvases = new List<Canvas>();
     private Camera cam;
     private Transform player;
     private float orbitAngle;
 
-    // ---- UI
+    // UI
     private CanvasGroup rootGroup;
     private Image fade;
     private RectTransform logo;
@@ -51,7 +51,7 @@ public class TitleScreen : MonoBehaviour
     private int selected;
     private float time;
 
-    // ---- เสียง
+    // เสียง
     private AudioSource audioSource;
     private AudioClip tickClip, confirmClip;
 
@@ -72,7 +72,7 @@ public class TitleScreen : MonoBehaviour
         public float phase, size;
     }
 
-    // ------------------------------------------------------------------ Boot
+    // Boot
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -91,7 +91,7 @@ public class TitleScreen : MonoBehaviour
 #if UNITY_EDITOR
         if (EditorPrefs.GetBool(SkipTitlePref, false)) return;
 #endif
-        if (FindAnyObjectByType<PlayerMovement>() == null) return;   // ฉากที่ไม่มีผู้เล่น ไม่ต้องแสดง
+        if (FindAnyObjectByType<PlayerMovement>() == null) return;
         new GameObject("Title Screen").AddComponent<TitleScreen>();
     }
 
@@ -108,7 +108,7 @@ public class TitleScreen : MonoBehaviour
         if (!Application.isEditor) Screen.fullScreen = PlayerPrefs.GetInt(FullscreenPref, 1) == 1;
     }
 
-    // ------------------------------------------------------------------ Lifecycle
+    // Lifecycle
 
     private void Start()
     {
@@ -179,7 +179,7 @@ public class TitleScreen : MonoBehaviour
         HandleKeyboard();
     }
 
-    // ------------------------------------------------------------------ Camera
+    // Camera
 
     /// จุดที่กล้องหมุนรอบ: ถ้าฉากมีผิวน้ำ (Tag Water) จะหมุนรอบทะเลสาบโดยมองผ่านตัวละคร
     /// ถ้าไม่มีน้ำ (เช่นหมู่บ้าน) จะหมุนรอบตัวละคร
@@ -223,7 +223,7 @@ public class TitleScreen : MonoBehaviour
         cam.transform.rotation = Quaternion.LookRotation(shotFocus - pos, Vector3.up) * Quaternion.Euler(-4f, -18f, 0f);
     }
 
-    // ------------------------------------------------------------------ Animation
+    // Animation
 
     private void AnimateLogo()
     {
@@ -277,7 +277,7 @@ public class TitleScreen : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------ Input
+    // Input
 
     private void HandleKeyboard()
     {
@@ -340,7 +340,7 @@ public class TitleScreen : MonoBehaviour
         items[index].action?.Invoke();
     }
 
-    // ------------------------------------------------------------------ Actions
+    // Actions
 
     private void NewGame()
     {
@@ -420,7 +420,7 @@ public class TitleScreen : MonoBehaviour
         fade.raycastTarget = alpha > 0.01f;
     }
 
-    // ------------------------------------------------------------------ Sound
+    // Sound
 
     private void BuildSounds()
     {
@@ -453,7 +453,7 @@ public class TitleScreen : MonoBehaviour
         if (audioSource != null && clip != null) audioSource.PlayOneShot(clip, volume);
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void BuildUI()
     {
@@ -716,7 +716,7 @@ public class TitleScreen : MonoBehaviour
         UISkin.WoodButton("No", paper, "ยกเลิก", new Vector2(210f, 62f), new Vector2(120f, -86f), () => ShowPanel(Mode.Menu), 26, true);
     }
 
-    // ------------------------------------------------------------------ Helpers
+    // Helpers
 
     /// เรียก callback ตอนเมาส์ชี้
     private class PointerHover : MonoBehaviour, IPointerEnterHandler

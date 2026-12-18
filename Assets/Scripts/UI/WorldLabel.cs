@@ -50,7 +50,6 @@ public class WorldLabel : MonoBehaviour
     {
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
-        // หันหน้าป้ายเข้าหากล้อง (หมุนเฉพาะแนวนอน)
         Vector3 forward = Vector3.ProjectOnPlane(canvasTransform.position - cam.transform.position, Vector3.up);
         if (forward.sqrMagnitude > 0.001f) canvasTransform.rotation = Quaternion.LookRotation(forward, Vector3.up);
     }

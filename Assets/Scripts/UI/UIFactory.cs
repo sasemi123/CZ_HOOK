@@ -9,8 +9,6 @@ public static class UIFactory
 {
     private static Font font;
 
-    /// ฟอนต์หลักของเกม: Mali (Resources/Fonts) ตัวหนาใช้ Mali-Bold ตระกูลเดียวกันอัตโนมัติ
-    /// ถ้าหาไฟล์ไม่เจอจะใช้ฟอนต์ไทยจากระบบแทน
     public static Font Font
     {
         get
@@ -21,7 +19,6 @@ public static class UIFactory
         }
     }
 
-    /// ให้ข้อความภาษาไทยวางสระ/วรรณยุกต์ถูกตำแหน่ง (ดู ThaiTextShaper)
     public static void ThaiShape(Text text)
     {
         if (text != null && text.GetComponent<ThaiTextShaper>() == null) text.gameObject.AddComponent<ThaiTextShaper>();
@@ -46,7 +43,6 @@ public static class UIFactory
         return canvas;
     }
 
-    /// สร้าง EventSystem (Input System) ถ้ายังไม่มี เพื่อให้กดปุ่มได้
     public static void EnsureEventSystem()
     {
         if (Object.FindAnyObjectByType<EventSystem>() != null) return;

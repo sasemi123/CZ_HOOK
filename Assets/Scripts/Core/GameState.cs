@@ -8,11 +8,11 @@ using UnityEngine;
 /// สร้างตัวเองอัตโนมัติเมื่อถูกเรียกใช้ครั้งแรกตอนเล่น
 public class GameState : MonoBehaviour
 {
-    /// <summary>ความยาวหนึ่งวันในเกม (วินาทีจริง)</summary>
+    /// ความยาวหนึ่งวันในเกม (วินาทีจริง)
     public static float DayLengthSeconds = 1200f;
     public const int StartingCoins = 50;
     private const float DayStartHour = 6f;
-    private const float DayEndHour = 30f;   // 06:00 ของวันถัดไป (ครบ 24 ชม. มีกลางคืน)
+    private const float DayEndHour = 30f;
 
     [Serializable]
     private class SavedFish
@@ -117,7 +117,7 @@ public class GameState : MonoBehaviour
 
     private void OnApplicationQuit() => Save();
 
-    // ------------------------------------------------------------------ Day
+    // Day
 
     public void NextDay()
     {
@@ -140,7 +140,7 @@ public class GameState : MonoBehaviour
         Save();
     }
 
-    // ------------------------------------------------------------------ Coins
+    // Coins
 
     public void AddCoins(int amount)
     {
@@ -157,7 +157,7 @@ public class GameState : MonoBehaviour
         return true;
     }
 
-    // ------------------------------------------------------------------ Fish
+    // Fish
 
     public void AddFish(CaughtFish caught)
     {
@@ -174,7 +174,7 @@ public class GameState : MonoBehaviour
         FishChanged?.Invoke();
     }
 
-    // ------------------------------------------------------------------ Market stock
+    // Market stock
 
     public bool IsStockSold(int slot) => data.stockDay == data.day && data.soldStock.Contains(slot);
 
@@ -189,7 +189,7 @@ public class GameState : MonoBehaviour
         Save();
     }
 
-    // ------------------------------------------------------------------ Bait
+    // Bait
 
     /// จำนวนเหยื่อ หรือเหยื่อที่ติดตั้งเปลี่ยน
     public event Action BaitChanged;
@@ -242,7 +242,7 @@ public class GameState : MonoBehaviour
         return b;
     }
 
-    // ------------------------------------------------------------------ Rods
+    // Rods
 
     /// ซื้อ/เปลี่ยนคันเบ็ด
     public event Action RodChanged;
@@ -270,7 +270,7 @@ public class GameState : MonoBehaviour
         RodChanged?.Invoke();
     }
 
-    // ------------------------------------------------------------------ Save / Load
+    // Save / Load
 
     public void Save()
     {

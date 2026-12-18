@@ -54,7 +54,7 @@ public class RideableBoat : Interactable
         else Board(player.GetComponent<PlayerMovement>());
     }
 
-    // ------------------------------------------------------------------ Board / leave
+    // Board / leave
 
     private void Board(PlayerMovement player)
     {
@@ -91,7 +91,6 @@ public class RideableBoat : Interactable
         speed = 0f;
     }
 
-    /// หาจุดบนบก/ท่าเรือรอบเรือที่ยืนได้ (ไม่จมน้ำ)
     private bool FindLandingSpot(out Vector3 spot)
     {
         spot = Vector3.zero;
@@ -119,7 +118,7 @@ public class RideableBoat : Interactable
         return false;
     }
 
-    // ------------------------------------------------------------------ Driving
+    // Driving
 
     private void Update()
     {
@@ -151,10 +150,9 @@ public class RideableBoat : Interactable
         if (Mathf.Abs(speed) > 0.01f && !CanFloat(next + forward * Mathf.Sign(speed) * hullRadius))
         {
             next = pos;
-            speed = -speed * 0.2f;   // ชนแล้วเด้งกลับเล็กน้อย
+            speed = -speed * 0.2f;
         }
 
-        // ลอยน้ำ: ขึ้นลงเบาๆ และเอียงตามการเลี้ยว
         float t = Time.time + seed;
         next.y = waterLevel + floatOffset + Mathf.Sin(t * 1.6f) * 0.05f;
         float roll = Mathf.Sin(t * 1.1f) * 2f - steer * Mathf.Clamp01(Mathf.Abs(speed) / maxSpeed) * 6f;
@@ -169,7 +167,6 @@ public class RideableBoat : Interactable
         return caster != null && (caster.CurrentBobber != null || caster.IsCharging);
     }
 
-    /// จุดนี้ลอยเรือได้ไหม: อยู่ในน้ำ ลึกพอ และไม่ชนท่าเรือ/สิ่งก่อสร้าง
     private bool CanFloat(Vector3 p)
     {
         if (waterCollider != null)

@@ -96,7 +96,7 @@ public class FishPreviewRenderer : MonoBehaviour
 
         iconCamera.targetTexture = rt;
         var icon = new Texture2D(width, height, TextureFormat.RGBA32, false) { name = "Icon_" + data.name };
-        // ภาพแรกที่เรนเดอร์บางครั้งออกมาว่าง (shader ยังโหลดไม่เสร็จ) จึงลองเรนเดอร์ซ้ำจนกว่าจะมีภาพ
+        
         bool hasImage = false;
         for (int attempt = 0; attempt < 3 && !hasImage; attempt++)
         {
@@ -114,7 +114,7 @@ public class FishPreviewRenderer : MonoBehaviour
         if (model != null) DestroyImmediate(model);
         DestroyImmediate(pivot.gameObject);
 
-        if (hasImage) icons[data] = icon;   // ภาพว่างไม่เก็บแคช ครั้งหน้าจะเรนเดอร์ใหม่
+        if (hasImage) icons[data] = icon;
         return icon;
     }
 
@@ -151,7 +151,6 @@ public class FishPreviewRenderer : MonoBehaviour
         cam.farClipPlane = 20f;
         cam.enabled = false;
 
-        // ไฟส่องปลาจากด้านกล้อง ไม่ขึ้นกับทิศแดดในฉาก
         var key = new GameObject(name + "Light").AddComponent<Light>();
         key.transform.SetParent(transform, false);
         key.transform.position = stage + new Vector3(-1.2f, 1.5f, 2.2f);

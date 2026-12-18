@@ -75,7 +75,7 @@ public class PauseMenu : MonoBehaviour
         IsOpen = false;
     }
 
-    // ------------------------------------------------------------------ Update
+    // Update
 
     private void Update()
     {
@@ -132,7 +132,7 @@ public class PauseMenu : MonoBehaviour
         return $"วันที่ {s.Day}  •  {s.ClockText}  •  {s.Coins:N0} เหรียญ  •  ปลาในกระเป๋า {s.Fish.Count} ตัว";
     }
 
-    // ------------------------------------------------------------------ Open / close
+    // Open / close
 
     public void Open()
     {
@@ -181,7 +181,7 @@ public class PauseMenu : MonoBehaviour
         blockedLastFrame = true;   // กัน Esc เฟรมเดียวกันเปิดซ้ำ
     }
 
-    // ------------------------------------------------------------------ Actions
+    // Actions
 
     private void Activate(int index)
     {
@@ -248,7 +248,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------ Selector
+    // Selector
 
     private void Select(int index)
     {
@@ -278,7 +278,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void Build()
     {

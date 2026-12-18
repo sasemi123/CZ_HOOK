@@ -41,7 +41,7 @@ public class CursorController : MonoBehaviour
 
     private void OnApplicationFocus(bool focus)
     {
-        if (focus) lastLocked = null; // กลับมาโฟกัสแล้วตั้งค่าเมาส์ใหม่
+        if (focus) lastLocked = null;
     }
 
     private void OnDestroy()

@@ -20,8 +20,8 @@ public class Rod
     public float Durability = 1f;
     public float Luck = 1f;
     public float Lure = 1f;
-    public Color BlankColor;   // สีคัน
-    public Color TrimColor;    // สีด้าม/ข้อต่อ
+    public Color BlankColor;
+    public Color TrimColor;
 
     public const string StarterId = "rod_bamboo";
 

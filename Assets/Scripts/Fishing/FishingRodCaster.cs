@@ -79,12 +79,10 @@ public class FishingRodCaster : MonoBehaviour
         Mouse mouse = Mouse.current;
         if (mouse == null || rodTip == null || bobberPrefab == null) return;
 
-        // ระหว่างสู้กับปลา คลิกซ้ายเป็นของระบบแรงตึงสาย
         bool fishOnLine = lineTension != null && lineTension.WantsInput;
 
         if (mouse.leftButton.wasPressedThisFrame && !isReeling && !fishOnLine && PlayerInputGate.CanUseMouse)
         {
-            // มีทุ่นอยู่ = คลิกเพื่อดึงทุ่นกลับ, ไม่มีทุ่น = เริ่มง้างเหวี่ยง
             if (currentBobber != null) ReelIn();
             else StartCharge();
         }
@@ -104,7 +102,6 @@ public class FishingRodCaster : MonoBehaviour
 
     private void LateUpdate()
     {
-        // วาดสายหลังจากฟิสิกส์และแอนิเมชันอัปเดตแล้ว เพื่อไม่ให้เส้นสั่น
         DrawLine();
     }
 
@@ -121,11 +118,10 @@ public class FishingRodCaster : MonoBehaviour
 
         currentBobber = Instantiate(bobberPrefab, rodTip.position, rodTip.rotation);
 
-        // ใช้ทิศไปข้างหน้าในแนวราบ แล้วค่อยบวกแรงขึ้นด้านบนแยก เพื่อให้ควบคุมวิถีได้ง่าย
         Vector3 forward = Vector3.ProjectOnPlane(aimReference.forward, Vector3.up).normalized;
         if (forward.sqrMagnitude < 0.0001f) forward = transform.forward;
 
-        Rod rod = Rod.Current;   // คันเบ็ดที่ใช้อยู่: แรงเหวี่ยง
+        Rod rod = Rod.Current;
         float forwardForce = Mathf.Lerp(minForwardForce, maxForwardForce, power) * (rod != null ? rod.Cast : 1f);
         float upwardForce = Mathf.Lerp(minUpwardForce, maxUpwardForce, power) * (rod != null ? Mathf.Sqrt(rod.Cast) : 1f);
 
@@ -133,7 +129,6 @@ public class FishingRodCaster : MonoBehaviour
         currentBobber.AddForce(impulse, ForceMode.Impulse);
     }
 
-    /// เริ่มม้วนสายดึงทุ่นกลับมาที่ปลายคัน เมื่อถึงแล้วทุ่นจะหายไป
     public void ReelIn()
     {
         if (currentBobber == null || isReeling) return;
@@ -141,14 +136,12 @@ public class FishingRodCaster : MonoBehaviour
         isReeling = true;
         currentReelSpeed = reelSpeed;
 
-        // หยุดการลอยน้ำ/ฟิสิกส์ของทุ่น แล้วควบคุมตำแหน่งเอง
         var floatScript = currentBobber.GetComponent<FishingBobber>();
         if (floatScript != null) floatScript.enabled = false;
         currentBobber.isKinematic = true;
         currentBobber.useGravity = false;
     }
 
-    /// เก็บทุ่นทันที (ลบทุ่นและซ่อนสาย) และยกเลิกการง้าง
     public void ReelInImmediate()
     {
         isCharging = false;
@@ -180,7 +173,6 @@ public class FishingRodCaster : MonoBehaviour
 
     private void OnDisable()
     {
-        // เก็บคันเบ็ด/ปิดสคริปต์ = เก็บทุ่นทันที
         ReelInImmediate();
     }
 
@@ -197,7 +189,6 @@ public class FishingRodCaster : MonoBehaviour
 
         line.positionCount = lineSegments;
 
-        // จุดควบคุมกลางสายถูกดึงลงตามระยะทาง ทำให้สายดูหย่อน
         float distance = Vector3.Distance(start, end);
         Vector3 control = (start + end) * 0.5f + Vector3.down * (distance * lineSag);
 

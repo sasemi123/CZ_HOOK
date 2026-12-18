@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public static class UISkin
 {
     private static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
-    private const string ArtFolder = "UI/";   // Assets/Resources/UI
+    private const string ArtFolder = "UI/";
 
     public static readonly Color WoodDark = new Color(0.27f, 0.16f, 0.09f);
     public static readonly Color WoodMid = new Color(0.45f, 0.28f, 0.16f);
@@ -22,7 +22,7 @@ public static class UISkin
     public static readonly Color TitleRed = new Color(0.47f, 0.18f, 0.09f);
     public static readonly Color Cream = new Color(1f, 0.95f, 0.85f);
 
-    // ------------------------------------------------------------------ Sprites (ภาพจาก Aseprite)
+    // Sprites (ภาพจาก Aseprite)
 
     /// สี่เหลี่ยมมุมมนสีขาว (ย้อมสีด้วย Image.color) ใช้แบบ Sliced
     public static Sprite Rounded(int radius) => radius > 10 ? Pixel("round_large", radius + 3) : Pixel("round_small", radius + 3);
@@ -84,7 +84,7 @@ public static class UISkin
         return graphic;
     }
 
-    // ------------------------------------------------------------------ Window building blocks
+    // Window building blocks
 
     /// สีความหายากที่อ่านออกบนกระดาษ (เข้มขึ้น)
     public static Color RarityInk(FishRarity rarity) => Color.Lerp(FishRarityInfo.Color(rarity), Ink, rarity == FishRarity.Common ? 0.7f : 0.4f);
@@ -122,7 +122,7 @@ public static class UISkin
     {
         Image bg = Sliced(name, parent, sprite, size, position, color);
         var button = bg.gameObject.AddComponent<Button>();
-        button.transition = Selectable.Transition.None;   // ย้อมสีเองตอน Refresh
+        button.transition = Selectable.Transition.None;
         button.onClick.AddListener(onClick);
         bg.gameObject.AddComponent<ButtonPress>();
 
@@ -206,7 +206,7 @@ public static class UISkin
         public void OnPointerUp(UnityEngine.EventSystems.PointerEventData e) => target = button.interactable ? 1.05f : 1f;
     }
 
-    // ------------------------------------------------------------------ Loading
+    // Loading
 
     /// โหลดภาพจาก Assets/Resources/UI (แก้ภาพได้ที่ Assets/Art/UI/Aseprite แล้ว export ทับ PNG)
     private static Sprite Art(string file) => Get(file, () =>

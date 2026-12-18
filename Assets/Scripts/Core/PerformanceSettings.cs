@@ -78,7 +78,7 @@ public class PerformanceSettings : MonoBehaviour
         if (IsBenchmark) RunBenchmark();
     }
 
-    // ------------------------------------------------------------------ Benchmark
+    // Benchmark
     // เปิดเกมด้วย -benchmark: ข้ามหน้า Title วัด FPS เฉลี่ยวินาทีที่ 5-15 เขียนลง Player.log แล้วปิดเกม
 
     public static bool IsBenchmark => Array.IndexOf(Environment.GetCommandLineArgs(), "-benchmark") >= 0;

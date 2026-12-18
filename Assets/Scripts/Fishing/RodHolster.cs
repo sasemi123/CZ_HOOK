@@ -37,7 +37,7 @@ public class RodHolster : MonoBehaviour
     {
         if (rod == null || handSocket == null || backSocket == null) return;
         IsStowed = stowed;
-        if (caster != null) caster.enabled = !stowed;   // OnDisable จะเก็บทุ่นทันที
+        if (caster != null) caster.enabled = !stowed;
 
         rod.SetParent(stowed ? backSocket : handSocket, false);
         rod.localPosition = Vector3.zero;

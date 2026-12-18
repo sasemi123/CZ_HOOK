@@ -73,7 +73,7 @@ public class DialogueUI : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    // ------------------------------------------------------------------ Flow
+    // Flow
 
     public void Begin(VendorNPC who, Transform talker)
     {
@@ -222,7 +222,7 @@ public class DialogueUI : MonoBehaviour
         arrow.anchoredPosition = new Vector2(BoxSize.x / 2f - 64f, -BoxSize.y / 2f + 52f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 4f)) * 8f);
     }
 
-    // ------------------------------------------------------------------ Camera
+    // Camera
 
     private void LateUpdate()
     {
@@ -296,7 +296,7 @@ public class DialogueUI : MonoBehaviour
         foreach (Canvas c in hudCanvases) if (c != null) c.enabled = visible;
     }
 
-    // ------------------------------------------------------------------ UI
+    // UI
 
     private void ShowChoices(string[] options)
     {

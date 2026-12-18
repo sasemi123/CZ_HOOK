@@ -1,9 +1,7 @@
 using UnityEngine;
 
-/// <summary>
 /// ส่งสถานะผู้เล่นให้ Animator (ท่าทั้งหมดทำใน Blender: Assets/Models/Player/Fisherman.fbx)
 /// เดิน/วิ่ง/ยืน, นั่งบนเรือ, ถือคันเบ็ด, ง้าง-เหวี่ยง, กรอสาย
-/// </summary>
 public class PlayerAnimation : MonoBehaviour
 {
     private static readonly int Speed = Animator.StringToHash("Speed");

@@ -175,7 +175,7 @@ public class FishInventoryUI : MonoBehaviour
         Refresh();
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void BuildUI()
     {

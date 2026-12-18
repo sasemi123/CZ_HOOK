@@ -119,7 +119,7 @@ public class BaitShopUI : GameWindow
         Refresh();
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     protected override void BuildUI()
     {
@@ -129,7 +129,7 @@ public class BaitShopUI : GameWindow
         window = dim.gameObject;
         Transform root = window.transform;
 
-        // ---- กรอบไม้ + กระดาษ
+        // กรอบไม้ + กระดาษ
         UISkin.Sliced("Shadow", root, UISkin.Rounded(30), Size + new Vector2(16f, 16f), new Vector2(8f, -12f), new Color(0f, 0f, 0f, 0.45f));
         Image frame = UISkin.Sliced("Frame", root, UISkin.Wood(30), Size, Vector2.zero, Color.white);
         Vector2 paperSize = Size - new Vector2(56f, 56f);
@@ -146,17 +146,17 @@ public class BaitShopUI : GameWindow
 
         float top = paperSize.y / 2f, right = paperSize.x / 2f;
 
-        // ---- หัวเรื่อง
+        // หัวเรื่อง
         titleText = UIFactory.Label("Title", paper, "ร้านเหยื่อตกปลา", 56, TextAnchor.MiddleLeft, new Vector2(700f, 84f), new Vector2(-right + 30f + 350f, top - 58f), UISkin.TitleRed, FontStyle.Bold);
         UISkin.Shadowed(titleText, new Color(1f, 0.97f, 0.88f, 0.9f), 2.5f);
 
-        // ---- ป้ายเหรียญ
+        // ป้ายเหรียญ
         Image plaque = UISkin.Sliced("Coins", paper, UISkin.Wood(22), new Vector2(370f, 70f), new Vector2(right - 30f - 185f, top - 56f), Color.white);
         coinsText = UIFactory.Label("Text", plaque.transform, "", 28, TextAnchor.MiddleRight, new Vector2(280f, 60f), new Vector2(-26f, 0f), UISkin.Cream);
         UISkin.Shadowed(coinsText, new Color(0f, 0f, 0f, 0.5f));
         UISkin.Sliced("CoinIcon", plaque.transform, UISkin.Coin, new Vector2(42f, 42f), new Vector2(148f, 0f), Color.white);
 
-        // ---- แถบม้วนกระดาษ
+        // แถบม้วนกระดาษ
         Vector2 bannerPos = new Vector2(0f, top - 128f);
         foreach (float side in new[] { -1f, 1f })
         {
@@ -166,12 +166,12 @@ public class BaitShopUI : GameWindow
         Image banner = UISkin.Sliced("Banner", paper, UISkin.ParchmentSheet(8), new Vector2(880f, 52f), bannerPos, new Color(1.03f, 1f, 0.95f));
         bannerText = UIFactory.Label("Text", banner.transform, "", 24, TextAnchor.MiddleCenter, new Vector2(860f, 50f), Vector2.zero, UISkin.Ink);
 
-        // ---- รายการเหยื่อ
+        // รายการเหยื่อ
         Vector2 rowSize = new Vector2(paperSize.x - 50f, 146f);
         for (int i = 0; i < Bait.All.Count; i++)
             rows.Add(BuildRow(paper, Bait.All[i], rowSize, new Vector2(0f, top - 248f - i * (rowSize.y + 12f))));
 
-        // ---- ปุ่มปิด
+        // ปุ่มปิด
         Button close = WoodButton("Close", frame.transform, "Esc / E ปิด", new Vector2(190f, 58f), new Vector2(Size.x / 2f - 130f, -Size.y / 2f + 10f), () => SetOpen(false), 24, true);
         close.transform.SetAsLastSibling();
     }

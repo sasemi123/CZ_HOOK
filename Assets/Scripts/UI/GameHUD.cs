@@ -120,7 +120,7 @@ public class GameHUD : MonoBehaviour
         ShowToast($"เช้าวันใหม่! วันที่ {day} — ราคาปลาในตลาดเปลี่ยนแล้ว", new Color(1f, 0.9f, 0.6f), 5f);
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void BuildUI()
     {

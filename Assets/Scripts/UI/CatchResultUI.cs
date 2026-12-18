@@ -105,7 +105,7 @@ public class CatchResultUI : MonoBehaviour
         if (FishPreviewRenderer.Exists) FishPreviewRenderer.Instance.StopLive();
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     private void BuildUI()
     {

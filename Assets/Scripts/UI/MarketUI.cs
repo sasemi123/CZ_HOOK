@@ -95,7 +95,7 @@ public class MarketUI : GameWindow
             ? $"ราคาวันที่ {day} ตามป้ายประกาศ  •  ราคาเปลี่ยนทุกวัน เก็บปลาไว้ขายวันที่ราคาดีได้"
             : "<color=#8a2a10><b>วันนี้ยังไม่ได้ดูป้ายประกาศ!</b></color>  ลุงไม่บอกราคา — ไปอ่านป้ายประกาศกลางหมู่บ้านก่อน";
 
-        // ---- ขาย
+        // ขาย
         int count = bag != null ? bag.Count : 0;
         int total = 0;
         sellTitle.text = $"ขายปลาของคุณ ({count}/{(bag != null ? bag.Capacity : 0)})";
@@ -121,7 +121,7 @@ public class MarketUI : GameWindow
         sellTotalText.text = count == 0 ? "กระเป๋าว่าง" : knowsPrice ? $"รวมทั้งหมด {total:N0} เหรียญ" : "รวมทั้งหมด ??? เหรียญ";
         UISkin.SetButton(sellAllButton, count > 0, Color.white);
 
-        // ---- ซื้อ
+        // ซื้อ
         for (int i = 0; i < stockCards.Count; i++)
         {
             StockCard card = stockCards[i];
@@ -194,7 +194,7 @@ public class MarketUI : GameWindow
         if (GameHUD.Instance != null) GameHUD.Instance.ShowToast(message, new Color(1f, 0.9f, 0.55f));
     }
 
-    // ------------------------------------------------------------------ Build
+    // Build
 
     protected override void BuildUI()
     {
@@ -206,7 +206,7 @@ public class MarketUI : GameWindow
         RectTransform paper = UISkin.WoodWindow(window.transform, Size, out Image frame);
         float top = paper.sizeDelta.y / 2f, right = paper.sizeDelta.x / 2f;
 
-        // ---- หัวเรื่อง + แถบข้อมูล
+        // หัวเรื่อง + แถบข้อมูล
         Text title = UIFactory.Label("Title", paper, "ตลาดปลา", 60, TextAnchor.MiddleLeft, new Vector2(360f, 80f), new Vector2(-right + 30f + 180f, top - 52f), UISkin.TitleRed, FontStyle.Bold);
         UISkin.Shadowed(title, new Color(1f, 0.97f, 0.88f, 0.9f), 2.5f);
 
@@ -215,14 +215,14 @@ public class MarketUI : GameWindow
         Image banner = UISkin.Sliced("Banner", paper, UISkin.ParchmentSheet(8), new Vector2(880f, 46f), bannerPos, Color.white);
         infoText = UIFactory.Label("Info", banner.transform, "", 21, TextAnchor.MiddleLeft, new Vector2(850f, 44f), Vector2.zero, UISkin.Ink);
 
-        // ---- เหรียญ + ปุ่มปิด
+        // เหรียญ + ปุ่มปิด
         Image plaque = UISkin.Sliced("Coins", paper, UISkin.Wood(22), new Vector2(370f, 70f), new Vector2(right - 120f - 185f, top - 52f), Color.white);
         coinsText = UIFactory.Label("Text", plaque.transform, "", 28, TextAnchor.MiddleRight, new Vector2(280f, 60f), new Vector2(-26f, 0f), UISkin.Cream);
         UISkin.Shadowed(coinsText, new Color(0f, 0f, 0f, 0.5f));
         UISkin.Sliced("CoinIcon", plaque.transform, UISkin.Coin, new Vector2(42f, 42f), new Vector2(148f, 0f), Color.white);
         UISkin.CloseButton(paper, new Vector2(right - 52f, top - 52f), () => SetOpen(false));
 
-        // ---- แผงซ้าย/ขวา
+        // แผงซ้าย/ขวา
         Vector2 panelSize = new Vector2(690f, 660f);
         float panelY = top - 160f - panelSize.y / 2f;
         Transform sellPanel = Panel("Sell Panel", paper, panelSize, new Vector2(-right + 24f + panelSize.x / 2f, panelY));
@@ -230,7 +230,7 @@ public class MarketUI : GameWindow
         BuildSellPanel(sellPanel, panelSize);
         BuildBuyPanel(buyPanel, panelSize);
 
-        // ---- ปุ่มปิดล่างขวา
+        // ปุ่มปิดล่างขวา
         UISkin.WoodButton("Close", frame.transform, "Esc / E ปิด", new Vector2(190f, 58f), new Vector2(Size.x / 2f - 130f, -Size.y / 2f + 10f), () => SetOpen(false), 24, true)
             .transform.SetAsLastSibling();
     }

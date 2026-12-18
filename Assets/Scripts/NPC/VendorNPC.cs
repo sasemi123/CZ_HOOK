@@ -88,7 +88,6 @@ public class VendorNPC : Interactable
         var movement = FindAnyObjectByType<PlayerMovement>();
         if (movement != null) player = movement.transform;
         nextCalloutTime = Time.time + 2f;
-        // ให้แต่ละคนขยับไม่พร้อมกัน
         if (animator != null) animator.Update(Random.value * 3f);
     }
 
@@ -98,7 +97,7 @@ public class VendorNPC : Interactable
         DialogueUI.GetOrCreate().Begin(this, interactor.transform);
     }
 
-    // ------------------------------------------------------------------ Dialogue hooks
+    // Dialogue hooks
 
     public void BeginDialogue(Transform talker)
     {
@@ -161,7 +160,7 @@ public class VendorNPC : Interactable
         }
     }
 
-    // ------------------------------------------------------------------ Behaviour
+    // Behaviour
 
     private void Update()
     {
